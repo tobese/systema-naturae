@@ -13,6 +13,7 @@
  *   npx tsx scripts/fetchWikidataImages.ts            # full run
  *   npx tsx scripts/fetchWikidataImages.ts --limit 500
  *   npx tsx scripts/fetchWikidataImages.ts --reset    # discard cache
+ *   npx tsx scripts/fetchWikidataImages.ts --names "Pteroglossus bailloni,Miconia goldenbergiana"
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "fs";
 import { resolve, dirname, join } from "path";
@@ -54,11 +55,20 @@ function sleep(ms: number) {
 function collectBinomials(): string[] {
   const out = new Set<string>();
   const re = /^[A-Z][a-z]+ [a-z-]+$/;
+  // 548k species carry their authority inside `name` ("Ficus cestrifolia Schott ex Spreng.", see
+  // shared/src/types.ts `authorship`). Matching only the bare form skipped every one of them, so they
+  // were never queried: Wikidata's P225 holds the bare binomial. Take the binomial in front of an
+  // authority (which starts upper-case or with "("; an infraspecific epithet never does).
+  const withAuthority = /^([A-Z][a-z]+ [a-z-]+) [A-Z(]/;
   function walkNode(n: unknown) {
     if (!n || typeof n !== "object") return;
     const node = n as Record<string, unknown>;
     const name = typeof node.name === "string" ? node.name : "";
     if (re.test(name)) out.add(name);
+    else if (node.rank === "SPECIES") {
+      const m = withAuthority.exec(name);
+      if (m) out.add(m[1]);
+    }
     const children = node.children as unknown;
     if (Array.isArray(children)) for (const c of children) walkNode(c);
   }
@@ -210,14 +220,22 @@ async function main() {
   const limitIdx = args.indexOf("--limit");
   const limit = limitIdx >= 0 ? parseInt(args[limitIdx + 1] ?? "0", 10) : 0;
   const reset = args.includes("--reset");
-
-  console.log("Collecting binomials from family JSON files…");
-  const all = collectBinomials();
-  console.log(`  ${all.length.toLocaleString()} unique binomials`);
+  // --names "Genus species,Genus species": (re)fetch just these, cached or not, without walking the tree.
+  const namesIdx = args.indexOf("--names");
+  const named = namesIdx >= 0 ? (args[namesIdx + 1] ?? "").split(",").map((n) => n.trim()).filter(Boolean) : [];
 
   const cache = reset ? {} : loadCache();
   const cached = new Set(Object.keys(cache));
-  const todo = all.filter((b) => !cached.has(b));
+  let todo: string[];
+  if (named.length) {
+    todo = named;
+    console.log(`  --names: ${todo.length} binomial(s)`);
+  } else {
+    console.log("Collecting binomials from family JSON files…");
+    const all = collectBinomials();
+    console.log(`  ${all.length.toLocaleString()} unique binomials`);
+    todo = all.filter((b) => !cached.has(b));
+  }
   console.log(`  ${cached.size.toLocaleString()} already cached, ${todo.length.toLocaleString()} to fetch`);
 
   if (limit > 0 && todo.length > limit) {
