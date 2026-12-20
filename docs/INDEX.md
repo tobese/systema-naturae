@@ -23,6 +23,7 @@ see Superseded-by), **obsolete** (no longer applicable at all), **historical**
 | `dataset-inbox.md` | Triage queue for new dataset links | active | — | 2026-10-18 |
 | `id-backfill-plan.md` | sourceIds backfill plan | active | — | 2026-10-18 |
 | `taxaserve.md` | `taxaserve.py` held-names index | active | — | 2026-10-18 |
+| `curated-subsets.md` | Curated subsets: hand-made, sourced taxon lists shown as a pruned cross-kingdom tree (`?subset=`) | active | — | 2026-12-20 |
 | `dedupeSpeciesAcrossFamilies.md` | Cross-family dedupe (script side) | active | — (complements `services/importwrite/crossfamily.go`'s live import-time matching with tree-wide maintenance-pass cleanup; `scripts/dedupeSpeciesAcrossFamilies.py` was touched again 2026-10-23, in HEAD `47232a3defe`) | 2026-10-23 |
 | `archive-formats.md` | Checklist archive shape reference | active | — | 2026-10-23 (all 4 readers it documents — `colChecklist.py`/`coldp.py`/`dwca.py`/`txtree.py` — exist with recent commits; its 2026-10-04 archive-inventory numbers are a ~3-week-stale snapshot inside an otherwise-current doc) |
 | `globalnames-triage.md` | GNparser/Taxamatch triage notes | active, mixed | ZooBank subsection superseded by `0751b77da3a` + `ba4e2be967665` (2026-10-10/11: ZooBank data *was* taken, via a DwC checklist route instead of the authorship-API sweep this doc argued against) | 2026-10-23 |

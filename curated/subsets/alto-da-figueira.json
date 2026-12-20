@@ -1,0 +1,58 @@
+{
+  "slug": "alto-da-figueira",
+  "title": "RPPN Alto da Figueira",
+  "place": {
+    "name": "RPPN Alto da Figueira, Nova Friburgo, Rio de Janeiro, Brazil",
+    "lat": -22.3774,
+    "lon": -42.4956,
+    "coordinateSource": "inea-rppn-2025-12"
+  },
+  "description": [
+    {
+      "quote": "A 120-hectare private reserve of primary rainforest near Nova Friburgo",
+      "source": "araca-about"
+    }
+  ],
+  "children": ["alto-da-figueira-fig-tree"],
+  "sources": [
+    {"id": "inea-rppn-2025-12", "url": "https://geoservicos.inde.gov.br/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=INEA:gpl_rppn_dezembro2025_me", "citation": "INEA: Reservas Particulares do Patrimônio Natural (RPPNs) - ERJ, December 2025 edition, feature \"Alto da Figueira - antiga Bacchus\" (polygon centroid)"},
+    {"id": "araca-about", "url": "https://www.projeto-araca.org/about", "citation": "ARAÇÁ project: About (accessed 2026-12-20)"},
+    {"id": "araca-projects", "url": "https://www.projeto-araca.org/research/ourprojects", "citation": "ARAÇÁ project: Our projects (accessed 2026-12-20)"},
+    {"id": "purpureocillium-2025", "doi": "10.3897/imafungus.16.168534", "citation": "Araújo J.P.M. et al. 2025. A new species of Purpureocillium (Ophiocordycipitaceae) fungus parasitizing trapdoor spiders in Brazil's Atlantic Forest … IMA Fungus 16: e168534"},
+    {"id": "anacroneuria-2026", "doi": "10.1007/s11756-026-02331-0", "citation": "Taniguti P.N. et al. 2026. An integrative approach enables the discovery of a new species of Anacroneuria … Biologia 81: 250"},
+    {"id": "araca-capivara", "url": "https://www.projeto-araca.org/post/capivara-hydrochoerus-hydrochaeris", "citation": "ARAÇÁ news: Capivara (Hydrochoerus hydrochaeris)"},
+    {"id": "araca-quati", "url": "https://www.projeto-araca.org/post/quati-ecological-importance", "citation": "ARAÇÁ news: Quati, ecological importance"},
+    {"id": "araca-macuco", "url": "https://www.projeto-araca.org/post/o-ninho-do-macuco-the-solitary-tinamou-s-nest", "citation": "ARAÇÁ news: O Ninho do Macuco | The Solitary Tinamou's nest"},
+    {"id": "araca-muriquis", "url": "https://www.projeto-araca.org/post/muriquis-avistados-na-nossa-área", "citation": "ARAÇÁ news: Muriquis avistados na nossa área"},
+    {"id": "araca-puma", "url": "https://www.projeto-araca.org/post/a-cougar-puma-concolor-inhabits-our-project-area", "citation": "ARAÇÁ news: A cougar (Puma concolor) inhabits our project area"},
+    {"id": "araca-tigercat", "url": "https://www.projeto-araca.org/post/leopardus-pardalis-ocelot-jaguatirica", "citation": "ARAÇÁ news: Lifeplan camera capture (post text names Leopardus guttulus; the URL says pardalis)"},
+    {"id": "araca-jararaca", "url": "https://www.projeto-araca.org/post/bothrops-jararaca", "citation": "ARAÇÁ news: Bothrops jararaca"}
+  ],
+  "members": [
+    {"name": "Purpureocillium atlanticum", "family": "Ophiocordycipitaceae", "relation": "type-locality", "source": "purpureocillium-2025",
+     "locator": "Holotype FLOR 73173, RPPN Alto da Figueira, c. 1,400 m, 22 Nov 2022, on trapdoor spider", "locality": "RPPN Alto da Figueira",
+     "note": "The paper prints 42°49'44\"W, which is 33 km west of the reserve; the INEA polygon lies at 42°29'44\"W, so the printed longitude is probably a typo."},
+    {"name": "Anacroneuria anticostalis", "family": "Perlidae", "relation": "recorded", "source": "anacroneuria-2026",
+     "locator": "Additional material CIACGF DP1508, Malaise trap, 19 Jan to 8 Feb 2024 (holotype from Serra do Brigadeiro, MG)", "locality": "RPPN Alto da Figueira"},
+    {"name": "Ficus cestrifolia", "family": "Moraceae", "nodeId": "SP_FICUS_CESTRIFOLIA_SCHOTT_EX_SPRENG_",
+     "note": "Moraceae holds three Ficus cestrifolia nodes (authority variants); pinned to the POWO/WFO/COL record.", "relation": "recorded", "source": "araca-projects",
+     "locator": "The Fig Tree Project", "locality": "RPPN Alto da Figueira"},
+    {"name": "Sloanea garckeana", "family": "Elaeocarpaceae", "relation": "recorded", "source": "araca-projects",
+     "locator": "The Fig Tree Project", "locality": "RPPN Alto da Figueira"},
+    {"name": "Hydrochoerus hydrochaeris", "family": "Caviidae", "relation": "recorded", "source": "araca-capivara",
+     "locator": "Camera trap", "locality": "RPPN Alto da Figueira"},
+    {"name": "Nasua nasua", "family": "Procyonidae", "relation": "recorded", "source": "araca-quati",
+     "locator": "Camera trap, family group", "locality": "RPPN Alto da Figueira"},
+    {"name": "Tinamus solitarius", "family": "Tinamidae", "relation": "recorded", "source": "araca-macuco",
+     "locator": "Active nest followed with camera traps for two weeks", "locality": "Macaé de Cima, the region of RPPN Alto da Figueira"},
+    {"name": "Brachyteles arachnoides", "family": "Atelidae", "relation": "recorded", "source": "araca-muriquis",
+     "locator": "Group of more than 12 on a trail", "locality": "ARAÇÁ project area (reserve not specified)"},
+    {"name": "Puma concolor", "family": "Felidae", "relation": "recorded", "source": "araca-puma",
+     "locator": "Lifeplan camera", "locality": "ARAÇÁ project area (reserve not specified)"},
+    {"name": "Leopardus guttulus", "family": "Felidae", "relation": "recorded", "source": "araca-tigercat",
+     "locator": "Lifeplan camera", "locality": "ARAÇÁ project area (reserve not specified)"},
+    {"name": "Bothrops jararaca", "family": "Viperidae", "relation": "recorded", "source": "araca-jararaca",
+     "locator": "Seen along a trail near a stream", "locality": "ARAÇÁ project area (reserve not specified)"}
+  ],
+  "unresolved": []
+}

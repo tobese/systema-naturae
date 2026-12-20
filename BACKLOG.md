@@ -9,6 +9,18 @@
   along with the stale-`COPY . .` hazard that made a green build meaningless and
   the reason the build happens on a dev machine rather than on the target.
 
+## Curated subsets: next steps (added 2026-12-20)
+
+See `docs/curated-subsets.md`. The pruned view is done.
+- **Discovery:** list `public/data/subsets/index.json` somewhere in the portal (ⓘ menu or options panel). Today a subset is reachable only by URL.
+- **Highlight mode:** show a subset's members highlighted in the full kingdom tree, through `highlightedNodeIds`.
+- **Three *Ficus cestrifolia* nodes in Moraceae**, found by the first subset build:
+  - `SP_FICUS_CESTRIFOLIA_SCHOTT_EX_SPRENG_` (powo, authority inside `name`);
+  - `SP_FICUS_CESTRIFOLIA_SCHOTT` (checklistbank, `authorship: "Schott"`);
+  - `SP_FICUS_CESTRIFOLIA_SCHOTT_EX_SPRENG` (checklistbank-1141, `authorship: "Schott ex Spreng."`).
+
+  These are authority variants of one species and look like a case for the duplicate-merge fixers, not a hand edit. The subset pins the POWO/WFO/COL node for now.
+
 ## Open right now (2026-10-05)
 
 ### Needs investigation, not another delete

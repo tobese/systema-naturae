@@ -27,6 +27,7 @@ import KingdomSwitcher from "./components/KingdomSwitcher";
 import WheelOfNature from "./components/WheelOfNature";
 import { BookReadingPane } from "./components/BookReadingPane";
 import { ColorRegistryContext } from "./components/ColorRegistryContext.tsx";
+import SubsetView from "./components/SubsetView";
 function filterExtinct(node: TaxonNode | null): TaxonNode {
   if (!node) return { id: "", name: "", rank: "PHYLUM", children: [] } as unknown as TaxonNode;
   if (!node.children) return node;
@@ -106,7 +107,13 @@ interface AppProps {
   colorRegistry: Record<string, ColorTheme>;
 }
 
-export default function App({ kingdom = "animalia", colorRegistry }: AppProps) {
+/** `?subset=<slug>` shows a curated subset (components/SubsetView.tsx) instead of the kingdom tree. */
+export default function App(props: AppProps) {
+  const subset = new URLSearchParams(window.location.search).get("subset");
+  return subset ? <SubsetView slug={subset} kingdom={props.kingdom ?? "animalia"} /> : <KingdomApp {...props} />;
+}
+
+function KingdomApp({ kingdom = "animalia", colorRegistry }: AppProps) {
   const [layout, setLayout] = useState<"radial" | "vertical">("radial");
   const [options, setOptions] = useState<PortalOptions>({
     showExtinct: false,
