@@ -21,6 +21,26 @@ See `docs/curated-subsets.md`. The pruned view is done.
 
   These are authority variants of one species and look like a case for the duplicate-merge fixers, not a hand edit. The subset pins the POWO/WFO/COL node for now.
 
+## Moving to biggie and the platform's job queue (started 2026-12-25)
+
+The pipeline is moving off Macie: the live checkout to biggie (`/srv/systema-naturae/repo`, sources in
+`/srv/systema-naturae/sources`), the ordinator's loop to the platform's job queue (`~/Dev/platform`), with
+`importwrite`, `sourceQueue`, `maintenanceLock` and `landTree.py` unchanged. Notes from the first step:
+
+- **Compress before any transfer.** The tree and the sources are almost all text (family JSON, JSONL work
+  files): `rsync -z`, or `tar | zstd` for a one-off copy. The home LAN runs at 100 Mbit/s, so an uncompressed
+  copy of the tree and sources takes hours. Git's objects are already compressed; the working tree, `work/`
+  and the JSONL logs are not. (Archives in `sources/archives` are zips already.)
+- **No copy of the Wikipedia dump.** `/Volumes/MacieExternal/enwiki` (25 GB) stays where it is and isn't
+  moved: debbie's central wiki (`EnWikiPages` in Postgres, served by `services/wikiserved`, and snedtankt's
+  en/sv wikitext and page-to-QID tables) is the one copy. Whatever the offline Wikipedia pipeline
+  (`buildWikipediaDb.py`, `enrichFromWikipedia.ts`) needs and that central wiki lacks (e.g. `page_props`)
+  belongs there, and the pipeline should read from it instead of its own SQLite.
+- **biggie's CPU (Phenom II, 2010) has no SSE4.1/4.2.** PyPI's compiled wheels crash on it with "Illegal
+  instruction": numpy comes from Debian, and DuckDB is built from source with
+  `-C cmake.define.DUCKDB_OPTIMIZATION_PROFILE=NONE -C cmake.define.NATIVE_ARCH=ON` (its default profile is
+  x86-64-v3). Any new compiled dependency needs the same check.
+
 ## Open right now (2026-10-05)
 
 ### Needs investigation, not another delete
