@@ -8,7 +8,13 @@
 > The virus tree keeps the Kingdom > Phylum > Class > Order > Family shape
 > it already has (no ICTV realm level), so scaffolding fits it as it is.
 >
-> **The two kingdoms are filled on q-bert, not Macie.** The writer
+> **Since 2026-12-26: one writer, biggie, takes all eight kingdoms**, with
+> `SN_WRITE_KINGDOMS=animalia,plantae,fungi,chromista,protozoa,archaea,bacteria,viruses`
+> on its importwrite and its pipeline. q-bert is out of the setup; the
+> paragraphs below describe the split it ran under from 2026-10-30, kept for
+> the history of `data/source-queue-bv/` and the checks by kingdom.
+>
+> **Until 2026-12-26 the two kingdoms were filled on q-bert, not Macie.** The writer
 > partition (`scripts/writerKingdoms.py`, `SN_WRITE_KINGDOMS`) gives each
 > machine its own kingdoms: unset means the six portal kingdoms, so Macie
 > never writes these two; q-bert runs with

@@ -18,8 +18,8 @@ Interactive taxonomy portal. Each family lives in its own directory under `taxon
 > (download, transform, apply) itself under `maintenanceLock`, then calls
 > `pipelineOrchestrator.py --side-tasks` for refill, needs-rerun and the
 > pending-family sweep. It needs `services/importwrite` running **on Macie**
-> against this checkout (`IMPORTWRITE_URL=http://localhost:8089`; q-bert's
-> copy serves a stale clone). Never run `pipelineOrchestrator.py --loop`
+> against this checkout (`IMPORTWRITE_URL=http://localhost:8089`). (Moving to
+> biggie since 2026-12-25: see BACKLOG.md.) Never run `pipelineOrchestrator.py --loop`
 > alongside it — both would drain `downloaded`. A human's job is watching
 > the dashboard and making the candidate/decline/block judgement calls that
 > `triaged` state exists for. Cross-kingdom homonym calls are recorded in
@@ -70,12 +70,13 @@ Interactive taxonomy portal. Each family lives in its own directory under `taxon
 > ## 🚫 Bacteria and viruses: import yes, portal no
 >
 > **2026-10-30: only the portal is on hold.** Scaffolding new bacteria/virus
-> families is in scope too, and both kingdoms are now filled **on q-bert**,
-> by its own importwrite and import-ordinator, under the writer partition
-> (`scripts/writerKingdoms.py`): `SN_WRITE_KINGDOMS` unset means the six
-> portal kingdoms, so nothing on Macie writes bacteria or viruses; q-bert
-> sets `SN_WRITE_KINGDOMS=bacteria,viruses`. Setup and commands are at the
-> top of [`docs/bacteria-and-viruses.md`](docs/bacteria-and-viruses.md).
+> families is in scope too. **Since 2026-12-26 one writer takes all eight
+> kingdoms:** biggie's importwrite runs with `SN_WRITE_KINGDOMS` naming the six
+> portal kingdoms plus `bacteria,viruses`, and q-bert, which filled the two
+> before, is out of the setup. The writer partition (`scripts/writerKingdoms.py`)
+> stays: unset still means the six portal kingdoms, so a checkout that doesn't
+> name the two never writes them. Details at the top of
+> [`docs/bacteria-and-viruses.md`](docs/bacteria-and-viruses.md).
 > The paragraphs below predate this, and their "merge into existing families
 > only" no longer applies.
 >
@@ -203,7 +204,6 @@ Decided 2026-11-02. A commit is either **code** or **data**, never both.
   "Regenerate …" commit.
 - **Order: code first, then data**, so CI shows what each did on its own. A
   data commit that needs new code is only built after that code is on origin.
-- q-bert follows the same rule for bacteria/viruses.
 - **Small commits.** Land data at least daily, and split a big landing by
   kingdom (`landTree.py --kingdom plantae --no-shared`, then the next). The
   2026-11-02 landing was 15,339 files after two days, and its CI result could
@@ -211,7 +211,7 @@ Decided 2026-11-02. A commit is either **code** or **data**, never both.
   status` slow: git re-hashes every changed file (minutes at 17k files, seconds
   at a few hundred). `git status -- <dir>` limits it to one directory.
 - **No push onto red CI.** `scripts/hooks/pre-push` (installed with `git config
-  core.hooksPath scripts/hooks`, on every checkout including q-bert's and the
+  core.hooksPath scripts/hooks`, on every checkout including biggie's and the
   test clone) refuses a push to main unless the verify run for origin/main's
   head succeeded. It also refuses while that run is still going (`gh run
   watch`). A push that is the fix goes through with

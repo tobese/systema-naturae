@@ -209,14 +209,6 @@ name-index:
 split-name-index:
 	python3 scripts/splitNameIndex.py $(ARGS)
 
-# Sync per-family name-parse-index sidecars between Macie and q-bert over SSH.
-# Only sidecars whose manifest mtime/size differ are transferred.
-sync-name-index-to-qbert:
-	python3 scripts/syncNameIndex.py --to q-bert $(ARGS)
-
-sync-name-index-from-qbert:
-	python3 scripts/syncNameIndex.py --from q-bert $(ARGS)
-
 typecheck:
 	cd portal && npm run typecheck
 
